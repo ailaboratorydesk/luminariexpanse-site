@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Jetpack_Sitemap_Buffer_Page_XMLWriter-->
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <url>
+  <loc>https://luminariexpanse.com/sample-chapters/</loc>
+  <lastmod>2026-10-03T02:39:20Z</lastmod>
+ </url>
+ <url>
+  <loc>https://luminariexpanse.com/</loc>
+  <lastmod>2026-10-21T02:15:19Z</lastmod>
+ </url>
+ <url>
+  <loc>https://luminariexpanse.com/the-universe-2/</loc>
+  <lastmod>2026-10-03T01:57:04Z</lastmod>
+ </url>
+ <url>
+  <loc>https://luminariexpanse.com/author/</loc>
+  <lastmod>2026-10-03T01:33:19Z</lastmod>
+ </url>
+ <url>
+  <loc>https://luminariexpanse.com/free/</loc>
+  <lastmod>2026-10-29T17:59:28Z</lastmod>
+ </url>
+ <url>
+  <loc>https://luminariexpanse.com/privacy-policy/</loc>
+  <lastmod>2026-10-29T18:22:26Z</lastmod>
+ </url>
+ <url>
+  <loc>https://luminariexpanse.com/terms/</loc>
+  <lastmod>2026-10-29T18:22:28Z</lastmod>
+ </url>
+</urlset>

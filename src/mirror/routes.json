@@ -1,0 +1,179 @@
+{
+ "pages": [
+  {
+   "path": "/",
+   "file": "home.html"
+  },
+  {
+   "path": "/sample-chapters/",
+   "file": "sample-chapters.html"
+  },
+  {
+   "path": "/the-universe-2/",
+   "file": "the-universe-2.html"
+  },
+  {
+   "path": "/author/",
+   "file": "author.html"
+  },
+  {
+   "path": "/free/",
+   "file": "free.html"
+  },
+  {
+   "path": "/privacy-policy/",
+   "file": "privacy-policy.html"
+  },
+  {
+   "path": "/terms/",
+   "file": "terms.html"
+  }
+ ],
+ "redirects": [
+  {
+   "path": "/homepage/",
+   "target": "/",
+   "reason": "WordPress slug of the front page (live 301s to /)"
+  },
+  {
+   "path": "/the-universe/",
+   "target": "/the-universe-2/",
+   "reason": "old slug; live 301s to /the-universe-2/; also linked from site menus"
+  },
+  {
+   "path": "/Free/",
+   "target": "/free/",
+   "reason": "capitalised link used in page content"
+  },
+  {
+   "path": "/Author/",
+   "target": "/author/",
+   "reason": "capitalised link used in page content"
+  },
+  {
+   "path": "/feed/",
+   "target": "/",
+   "reason": "RSS feed (no posts; static host cannot serve WP feeds)"
+  },
+  {
+   "path": "/comments/feed/",
+   "target": "/",
+   "reason": "comments RSS feed"
+  },
+  {
+   "path": "/wp-json/",
+   "target": "/",
+   "reason": "WP REST API root"
+  },
+  {
+   "path": "/category/uncategorized/",
+   "target": "/",
+   "reason": "empty category archive"
+  },
+  {
+   "path": "/author/ailaboratorydesk/",
+   "target": "/author/",
+   "reason": "WP author archive"
+  },
+  {
+   "path": "/cover-v2-2/",
+   "target": "/wp-content/uploads/2026/10/Cover-v2.jpg",
+   "reason": "attachment page for media 567"
+  },
+  {
+   "path": "/vey/",
+   "target": "/wp-content/uploads/2026/01/Vey.jpg",
+   "reason": "attachment page for media 340"
+  },
+  {
+   "path": "/alabaster-only/",
+   "target": "/wp-content/uploads/2026/01/alabaster-only.jpg",
+   "reason": "attachment page for media 174"
+  },
+  {
+   "path": "/alabaster-front/",
+   "target": "/wp-content/uploads/2026/01/Alabaster-front.jpg",
+   "reason": "attachment page for media 173"
+  },
+  {
+   "path": "/woolling/",
+   "target": "/wp-content/uploads/2026/01/woolling.jpg",
+   "reason": "attachment page for media 172"
+  },
+  {
+   "path": "/terrans/",
+   "target": "/wp-content/uploads/2026/01/Terrans.jpg",
+   "reason": "attachment page for media 170"
+  },
+  {
+   "path": "/taan/",
+   "target": "/wp-content/uploads/2026/01/Taan.jpg",
+   "reason": "attachment page for media 169"
+  },
+  {
+   "path": "/omen/",
+   "target": "/wp-content/uploads/2026/01/omen.jpg",
+   "reason": "attachment page for media 168"
+  },
+  {
+   "path": "/luminari/",
+   "target": "/wp-content/uploads/2026/01/Luminari.jpg",
+   "reason": "attachment page for media 167"
+  },
+  {
+   "path": "/kreev/",
+   "target": "/wp-content/uploads/2026/01/Kreev.jpg",
+   "reason": "attachment page for media 166"
+  },
+  {
+   "path": "/centarans/",
+   "target": "/wp-content/uploads/2026/01/Centarans.jpg",
+   "reason": "attachment page for media 165"
+  },
+  {
+   "path": "/the-luminari-expanse-galaxy/",
+   "target": "/wp-content/uploads/2026/01/The-Luminari-Expanse-Galaxy.jpg",
+   "reason": "attachment page for media 164"
+  },
+  {
+   "path": "/luminari-expanse-galaxy-territories/",
+   "target": "/wp-content/uploads/2026/01/Luminari-Expanse-Galaxy-Territories.png",
+   "reason": "attachment page for media 163"
+  },
+  {
+   "path": "/red-omen-mini-icon/",
+   "target": "/wp-content/uploads/2026/01/Red-Omen-mini-Icon.jpg",
+   "reason": "attachment page for media 106"
+  },
+  {
+   "path": "/author-image/",
+   "target": "/wp-content/uploads/2026/01/Author-Image.jpg",
+   "reason": "attachment page for media 67"
+  },
+  {
+   "path": "/chatgpt-image-jan-2-2026-10_44_09-pm/",
+   "target": "/wp-content/uploads/2026/01/ChatGPT-Image-Jan-2-2026-10_44_09-PM.png",
+   "reason": "attachment page for media 66"
+  },
+  {
+   "path": "/art3/",
+   "target": "/wp-content/uploads/2026/01/art3.jpg",
+   "reason": "attachment page for media 65"
+  },
+  {
+   "path": "/art1/",
+   "target": "/wp-content/uploads/2026/01/art1.jpg",
+   "reason": "attachment page for media 64"
+  },
+  {
+   "path": "/gemini_generated_image_1m42nw1m42nw1m42/",
+   "target": "/wp-content/uploads/2026/01/gemini_generated_image_1m42nw1m42nw1m42.png",
+   "reason": "attachment page for media 18"
+  },
+  {
+   "path": "/fixed-cover/",
+   "target": "/wp-content/uploads/2026/01/fixed-cover.jpg",
+   "reason": "attachment page for media 10"
+  }
+ ]
+}

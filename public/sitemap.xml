@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Jetpack_Sitemap_Buffer_Master_XMLWriter-->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <sitemap>
+  <loc>https://luminariexpanse.com/sitemap-1.xml</loc>
+  <lastmod>2026-10-29T18:22:28Z</lastmod>
+ </sitemap>
+ <sitemap>
+  <loc>https://luminariexpanse.com/image-sitemap-1.xml</loc>
+  <lastmod>2026-10-03T00:56:15Z</lastmod>
+ </sitemap>
+</sitemapindex>

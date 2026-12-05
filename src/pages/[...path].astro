@@ -1,0 +1,32 @@
+---
+// Every live URL is rendered from the mirrored HTML in src/mirror (copied from the public WordPress site).
+// URLs that cannot map one-to-one get a small redirect stub (see routes.json "redirects").
+import routes from '../mirror/routes.json';
+import { PREVIEW, BASE, LIVE_ORIGIN } from '../site-config';
+
+export function getStaticPaths() {
+  const param = (p: string) => (p === '/' ? undefined : p.replace(/^\/|\/$/g, ''));
+  return [
+    ...routes.pages.map((r) => ({ params: { path: param(r.path) }, props: { kind: 'page', file: r.file, target: '' } })),
+    ...routes.redirects.map((r) => ({ params: { path: param(r.path) }, props: { kind: 'redirect', file: '', target: r.target } })),
+  ];
+}
+
+const files = import.meta.glob('../mirror/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const { kind, file, target } = Astro.props;
+const robots = PREVIEW
+  ? '<meta name="robots" content="noindex,nofollow">'
+  : "<meta name='robots' content='max-image-preview:large' />";
+
+let doc: string;
+if (kind === 'page') {
+  doc = files[`../mirror/${file}`].replaceAll('<!--LX_ROBOTS-->', robots).replaceAll('__LXBASE__', BASE);
+} else {
+  const to = BASE + target;
+  doc = `<html lang="en-US"><head><meta charset="utf-8"><title>Redirecting…</title>${robots}` +
+    `<link rel="canonical" href="${LIVE_ORIGIN}${target}"><meta http-equiv="refresh" content="0; url=${to}">` +
+    `<script>location.replace(${JSON.stringify(to)} + location.hash);</script></head>` +
+    `<body><p>This page has moved. <a href="${to}">Continue</a>.</p></body></html>`;
+}
+---
+<Fragment set:html={doc} />
