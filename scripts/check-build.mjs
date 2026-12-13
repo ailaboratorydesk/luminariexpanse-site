@@ -1,9 +1,9 @@
-// Post-build guard: routes, noindex, local links, email and secret hygiene, no CNAME.
+// Post-build guard: routes, robots/noindex, local links, email and secret hygiene, CNAME.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = 'dist';
-const production = process.env.LX_PRODUCTION === '1';
+const production = process.env.LX_PREVIEW !== '1';
 const base = production ? '' : '/luminariexpanse-site';
 const routes = JSON.parse(readFileSync('src/mirror/routes.json', 'utf8'));
 const errors = [];
@@ -18,9 +18,11 @@ for (const r of [...routes.pages, ...routes.redirects]) {
   const f = join(dist, r.path, 'index.html');
   if (!existsSync(f)) errors.push(`missing route ${r.path}`);
 }
-if (existsSync(join(dist, 'CNAME')) || existsSync('public/CNAME')) errors.push('CNAME file present (no custom domain yet)');
+const cname = existsSync(join(dist, 'CNAME')) ? readFileSync(join(dist, 'CNAME'), 'utf8').trim() : '';
+if (production && cname !== 'luminariexpanse.com') errors.push('dist/CNAME must contain luminariexpanse.com');
 const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
 if (!production && !/Disallow: \/\n/.test(robots)) errors.push('robots.txt must disallow everything in preview');
+if (production && (!/Allow: \/\n/.test(robots) || /Disallow/.test(robots))) errors.push('robots.txt must allow indexing in production');
 
 for (const f of files) {
   if (!/\.(html|css|js|txt|xml|json|svg)$/.test(f)) continue;
@@ -30,6 +32,8 @@ for (const f of files) {
   if (!f.endsWith('.html')) continue;
   if (t.includes('__LXBASE__') || t.includes('<!--LX_ROBOTS-->')) errors.push(`unreplaced placeholder in ${f}`);
   if (!production && !t.includes('<meta name="robots" content="noindex,nofollow">')) errors.push(`no noindex in ${f}`);
+  if (production && /noindex|nofollow/i.test(t)) errors.push(`noindex/nofollow left in ${f}`);
+  if (production && t.includes('/luminariexpanse-site')) errors.push(`staging base path left in ${f}`);
   if (t.includes(ALLOWED_EMAIL) && !EMAIL_PAGES.includes(f)) errors.push(`site email outside Privacy/Terms: ${f}`);
   const emails = t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}/g) || [];
   for (const e0 of emails) { const e = e0.replace(/\.+$/, ''); if (e !== ALLOWED_EMAIL && !/\.(png|jpe?g|webp|svg)$/i.test(e)) errors.push(`unexpected email ${e} in ${f}`); }

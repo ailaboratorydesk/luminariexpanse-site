@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Preview (default): served from https://ailaboratorydesk.github.io/luminariexpanse-site/ with noindex.
-// Production cutover: build with LX_PRODUCTION=1 to serve at the domain root, indexable.
-const production = process.env.LX_PRODUCTION === '1';
+// Production (default): served at https://luminariexpanse.com from the domain root, indexable.
+// Legacy staging build: LX_PREVIEW=1 restores the /luminariexpanse-site base with noindex.
+const production = process.env.LX_PREVIEW !== '1';
 
 export default defineConfig({
   site: production ? 'https://luminariexpanse.com' : 'https://ailaboratorydesk.github.io',

@@ -1,13 +1,13 @@
-# Build the Astro site on every pull request; deploy the staging preview to GitHub Pages on push to the preview branch.
+# Build the Astro site on every pull request; deploy production (https://luminariexpanse.com) to GitHub Pages on push to main.
 #
 # Requires Settings > Pages > Build and deployment > Source = "GitHub Actions".
 name: Build and deploy to GitHub Pages
 
 on:
   push:
-    branches: [preview]
+    branches: [main]
   pull_request:
-    branches: [preview]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -34,8 +34,8 @@ jobs:
           path: dist
 
   deploy:
-    # Deploys the staging preview only from the preview branch.
-    if: github.ref == 'refs/heads/preview' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    # Deploys production only from the main branch.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: build
     runs-on: ubuntu-latest
     permissions:
