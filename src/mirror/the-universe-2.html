@@ -263,7 +263,7 @@ body { background: #12151c; }
     text-transform: uppercase;
     letter-spacing: .06em;
 }
-.uni-header p { font-size: 1.25rem; line-height: 1.5; color: #fff; max-width: 800px; margin: 0 auto; }
+.uni-header p { font-size: 1.25rem; line-height: 1.5; color: #fff; max-width: 800px; margin: 0 auto; background: transparent; }
 
 .uni-container {
     width: min(1200px, calc(100% - 3rem));
@@ -431,11 +431,12 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
 .entry-content .uni-acc-content em { color: inherit; }
 .entry-content .uni-acc-content a { color: #f0d0d0; }
 
-.uni-img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin: 1.4rem 0; max-width: 1000px; }
+.uni-img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin: 0 auto 1.4rem; max-width: 1000px; }
+.uni-acc-content .uni-img-grid:has(> picture:nth-child(2):last-child) { max-width: 800px; }
 .uni-img-grid picture, .uni-img-single picture { display: block; }
-.uni-img-grid img, .uni-img-single img { width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
-.uni-img-single { margin: 1.2rem 0; max-width: 380px; }
-.uni-acc-content .uni-img-single:has(img[width="2217"]),
+.uni-img-grid img, .uni-img-single img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.uni-img-single { margin: 0 auto 1.4rem; max-width: 400px; }
+.uni-acc-content .uni-img-single:has(img[width="2217"]) { max-width: 720px; }
 .uni-acc-content .uni-img-single:has(img[width="1040"]) { max-width: 560px; }
 
 /* CTA */
@@ -467,14 +468,6 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
 .entry-content .uni-cta .uni-note { font-size: 1rem; color: #c9a3a3; background: transparent; margin: .6rem auto 0; font-style: italic; }
 .entry-content .uni-cta .uni-note a { color: #f0d0d0 !important; text-decoration: underline; }
 
-@media (min-width: 901px) {
-    /* Open sections: text beside a single portrait image */
-    .uni-acc-content:has(> .uni-img-single) { display: flow-root; }
-    .uni-acc-content > .uni-img-single { float: right; width: 34%; max-width: 380px; margin: .3rem 0 1.2rem 2.2rem; }
-    .uni-acc-content > .uni-img-single:has(img[width="2217"]),
-    .uni-acc-content > .uni-img-single:has(img[width="1040"]) { width: 46%; max-width: 540px; }
-}
-
 @media (max-width: 1000px) {
     .uni-carousel .uni-img-card { flex-basis: calc((100% - 20px) / 2); }
 }
@@ -499,8 +492,8 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
     .entry-content summary.uni-acc-header h2 { font-size: 1.15rem; }
     .uni-acc-content { padding: 1.2rem 1.1rem 1.4rem; }
     .entry-content .uni-acc-content p, .entry-content .uni-acc-content li { font-size: 1rem; }
-    .uni-img-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .uni-img-single { max-width: 100%; }
+    .uni-img-grid { display: flex; gap: .6rem; }
+    .uni-img-grid picture { flex: 1 1 0; min-width: 0; }
     .uni-cta { padding: 2.2rem 1.2rem; margin-top: 2rem; }
     .entry-content .uni-cta p { font-size: 1.05rem; }
     .uni-cta-btn { display: block; }
@@ -604,14 +597,14 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
                 <h2>The Galaxy</h2>
             </summary>
             <div class="uni-acc-content">
-                <p>The Luminari Expanse stretches across thousands of light-years, a region once unified under the protection of an ancient species but now fractured into competing territories and forgotten ruins. Named for the Luminari who once shepherded developing civilizations, the Expanse is now a patchwork of empires, independent worlds, and uncharted space where danger and discovery walk hand in hand.</p>
-                
-                <p>Major powers vie for control of strategic systems, while countless species navigate the complex web of alliances, conflicts, and ancient mysteries that define life in the Expanse. From the militaristic holdings of the Mictlan Empire to the borderlands where three powers clash, every star system tells a story of ambition, survival, or loss.</p>
-
                 <div class="uni-img-grid">
                     <picture><source type="image/webp" srcset="__LXBASE__/images/opt/the-luminari-expanse-galaxy-400w.webp 400w, __LXBASE__/images/opt/the-luminari-expanse-galaxy-784w.webp 784w" sizes="(max-width: 800px) 92vw, 480px"><img width="784" height="1168" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/The-Luminari-Expanse-Galaxy.jpg" alt="The Luminari Expanse Galaxy"></picture>
                     <picture><source type="image/webp" srcset="__LXBASE__/images/opt/luminari-expanse-galaxy-territories-400w.webp 400w, __LXBASE__/images/opt/luminari-expanse-galaxy-territories-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="1024" height="1536" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Luminari-Expanse-Galaxy-Territories.png" alt="Galaxy Territories"></picture>
                 </div>
+
+                <p>The Luminari Expanse stretches across thousands of light-years, a region once unified under the protection of an ancient species but now fractured into competing territories and forgotten ruins. Named for the Luminari who once shepherded developing civilizations, the Expanse is now a patchwork of empires, independent worlds, and uncharted space where danger and discovery walk hand in hand.</p>
+                
+                <p>Major powers vie for control of strategic systems, while countless species navigate the complex web of alliances, conflicts, and ancient mysteries that define life in the Expanse. From the militaristic holdings of the Mictlan Empire to the borderlands where three powers clash, every star system tells a story of ambition, survival, or loss.</p>
 
                 <p>At the heart of countless conflicts and discoveries lie the remnants of the Luminari civilization—ruins, relics, and technologies that hold secrets to both the past and perhaps the future of the galaxy itself.</p>
             </div>
@@ -623,6 +616,10 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
                 <h2>The Alabaster</h2>
             </summary>
             <div class="uni-acc-content">
+                <div class="uni-img-single">
+                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/alabaster-only-400w.webp 400w, __LXBASE__/images/opt/alabaster-only-800w.webp 800w, __LXBASE__/images/opt/alabaster-only-1200w.webp 1200w" sizes="(max-width: 800px) 92vw, 480px"><img width="2217" height="1777" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/alabaster-only.jpg" alt="The Alabaster"></picture>
+                </div>
+
                 <p>The Alabaster is a Mictlan Empire Tzoco-class prisoner transport ship, a vessel built for function over form. Scarred by decades of combat and perpetual disrepair, it bears the weight of 47 cycles of service across the Expanse. Its hull tells stories written in carbon scoring and hastily-welded patches—each mark a testament to missions survived, if not always succeeded.</p>
 
                 <h3>Specifications</h3>
@@ -636,10 +633,6 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
 
                 <h3>Command Structure</h3>
                 <p><strong>Captain Lethe</strong> commands the Alabaster with a reputation that precedes him—mysterious, calculating, and bearing the weight of decisions most would rather not make. His first officer, <strong>Lieutenant Varkus</strong>, a towering Woolling, stands as both enforcer and conscience, balancing the harsh realities of running a prison ship.</p>
-
-                <div class="uni-img-single">
-                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/alabaster-only-400w.webp 400w, __LXBASE__/images/opt/alabaster-only-800w.webp 800w, __LXBASE__/images/opt/alabaster-only-1200w.webp 1200w" sizes="(max-width: 800px) 92vw, 480px"><img width="2217" height="1777" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/alabaster-only.jpg" alt="The Alabaster"></picture>
-                </div>
 
                 <p>The Alabaster is more than a ship; it&#8217;s a mobile prison, a military asset, and for many aboard—both crew and prisoner—a purgatory between one life and whatever comes next.</p>
             </div>
@@ -667,18 +660,18 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
                 <h2>The Sylvarians</h2>
             </summary>
             <div class="uni-acc-content">
+                <div class="uni-img-grid">
+                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/taan-400w.webp 400w, __LXBASE__/images/opt/taan-784w.webp 784w" sizes="(max-width: 800px) 92vw, 480px"><img width="784" height="1168" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Taan.jpg" alt="Taan - Sylvarian"></picture>
+                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/kreev-400w.webp 400w, __LXBASE__/images/opt/kreev-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Kreev.jpg" alt="Kreev - Sylvarian"></picture>
+                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/vey-400w.webp 400w, __LXBASE__/images/opt/vey-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Vey.jpg" alt="Vey - Sylvarian"></picture>
+                </div>
+
                 <p>The Sylvarians are an evolutionary marvel—a species that appears reptilian at first glance but whose biology tells a far stranger story. They are fungi with blood and scales, a unique fusion that defies conventional classification. Born from the same fungal network that connects every living thing on their world, each Sylvarian is both individual and part of something greater.</p>
 
                 <h3>Physical Characteristics</h3>
                 <p>Most Sylvarians stand between 5 and 6 feet tall, their bodies covered in scales that shimmer in hues of green, blue, yellow, and silver. But their most remarkable trait lies not in their appearance, but in their diversity. Each hatchling emerges with unique evolutionary adaptations—some sprout wings for gliding through their planet&#8217;s dense canopy, others develop muscular tails for balance and combat, while still others gain the ability to interface with and control the fungal vines that comprise their jungle world.</p>
 
                 <p>These adaptations aren&#8217;t inherited—they&#8217;re spontaneous, as if evolution itself experiments with each new life, producing hunters, gatherers, scholars, and warriors suited to whatever role their world demands.</p>
-
-                <div class="uni-img-grid">
-                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/taan-400w.webp 400w, __LXBASE__/images/opt/taan-784w.webp 784w" sizes="(max-width: 800px) 92vw, 480px"><img width="784" height="1168" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Taan.jpg" alt="Taan - Sylvarian"></picture>
-                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/kreev-400w.webp 400w, __LXBASE__/images/opt/kreev-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Kreev.jpg" alt="Kreev - Sylvarian"></picture>
-                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/vey-400w.webp 400w, __LXBASE__/images/opt/vey-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Vey.jpg" alt="Vey - Sylvarian"></picture>
-                </div>
 
                 <h3>Society and Culture</h3>
                 <p>The Sylvarians are a largely peaceful agrarian and hunter society, their settlements integrated seamlessly with the living jungle. Kingdoms rise and fall based on territory and resources, and while feuds between neighboring realms sometimes erupt into conflict, outright war is rare. Their connection to their world—biological, spiritual, cultural—runs deeper than most species can comprehend.</p>
@@ -693,14 +686,14 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
                 <h2>The Terrans</h2>
             </summary>
             <div class="uni-acc-content">
+                <div class="uni-img-single">
+                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/terrans-400w.webp 400w, __LXBASE__/images/opt/terrans-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Terrans.jpg" alt="The Terrans"></picture>
+                </div>
+
                 <p>Humans—or Terrans as they&#8217;re known across the Expanse—have spread throughout the galaxy, though their path to the stars was anything but triumphant. Once a slave race traded across countless systems, Terrans were commodities, laborers, soldiers, and servants to more advanced civilizations.</p>
 
                 <h3>From Slavery to Integration</h3>
                 <p>The scars of that history remain visible in Terran culture: a fierce independence, a distrust of authority, and an adaptability born from surviving under countless masters. But over generations, Terrans fought, negotiated, and clawed their way to freedom. Now they inhabit large sections of the galaxy, integrated into most major powers not as property, but as citizens, soldiers, merchants, and leaders.</p>
-
-                <div class="uni-img-single">
-                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/terrans-400w.webp 400w, __LXBASE__/images/opt/terrans-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Terrans.jpg" alt="The Terrans"></picture>
-                </div>
 
                 <p>Terrans serve in the military forces of the Mictlan Empire, trade in the markets of a dozen species, and build lives on worlds that would have been unimaginable to their enslaved ancestors. Their history of oppression has made them both resilient and wary.</p>
 
@@ -717,16 +710,16 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
                 <h2>The Luminari</h2>
             </summary>
             <div class="uni-acc-content">
+                <div class="uni-img-single">
+                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/luminari-400w.webp 400w, __LXBASE__/images/opt/luminari-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Luminari.jpg" alt="The Luminari"></picture>
+                </div>
+
                 <p>The Luminari are ghosts of a grander age—an ancient species whose civilization once spanned the entire Luminari Expanse. Now they are dying, their numbers dwindling, their great works crumbling to dust on forgotten worlds. Yet their legacy endures in every system, every species, every corner of the galaxy that bears their name.</p>
 
                 <h3>Physical Form</h3>
                 <p>One of the few sentient quadruped species, the Luminari move with a grace that belies their age. They possess six eyes arranged in a crown-like pattern around their heads, each eye capable of perceiving different spectrums of light. Their communication is unlike any other species—they speak through song, melodic and haunting, or through technology that translates their intentions directly.</p>
 
                 <p>Those who have heard Luminari song describe it as beautiful and sorrowful, as if every note carries the weight of countless lost cycles.</p>
-
-                <div class="uni-img-single">
-                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/luminari-400w.webp 400w, __LXBASE__/images/opt/luminari-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Luminari.jpg" alt="The Luminari"></picture>
-                </div>
 
                 <h3>The Protectors</h3>
                 <p>In their prime, the Luminari didn&#8217;t conquer—they nurtured. Most sentient species in the galaxy existed under their careful protection, guided through their developmental stages until they were ready to stand alone. The Luminari watched over emerging civilizations like gardeners tending seedlings, intervening only to prevent extinction or catastrophic conflict.</p>
@@ -744,16 +737,16 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
                 <h2>The Woollings</h2>
             </summary>
             <div class="uni-acc-content">
+                <div class="uni-img-single">
+                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/woolling-400w.webp 400w, __LXBASE__/images/opt/woolling-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/woolling.jpg" alt="The Woollings"></picture>
+                </div>
+
                 <p>When you first encounter a Woolling, your instinct might be fear—they are giants, standing between 7 and 9 feet tall (most around 8 feet), their bodies covered in thick fur of grey, red, brown, white, or black. They possess strength enough to bend steel and size enough to dominate any room they enter. Yet speak with a Woolling for even a moment, and you&#8217;ll discover something unexpected: they are poets and diplomats, wielders of words rather than weapons.</p>
 
                 <h3>Culture of Diplomacy</h3>
                 <p>Woolling society values eloquence, negotiation, and the careful crafting of both treaties and verses. They are known across the galaxy not for conquest, but for their ability to broker peace, draft agreements that satisfy all parties, and compose poetry that moves even the most warlike species to tears. Their literature—translated into dozens of languages—is studied in academies from one side of the Expanse to the other.</p>
 
                 <p>But make no mistake: a Woolling&#8217;s preference for diplomacy doesn&#8217;t mean they&#8217;re incapable of violence. When negotiations fail, their size and strength make them formidable warriors. They simply prefer not to be.</p>
-
-                <div class="uni-img-single">
-                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/woolling-400w.webp 400w, __LXBASE__/images/opt/woolling-800w.webp 800w" sizes="(max-width: 800px) 92vw, 480px"><img width="832" height="1248" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/woolling.jpg" alt="The Woollings"></picture>
-                </div>
 
                 <h3>The Borderlands</h3>
                 <p>The Woolling homeworld sits in the borderlands between three clashing galactic powers—a precarious position that would spell doom for most civilizations. But the Woollings have survived through cunning: they serve in the military forces of all three powers, offering their diplomatic skills and martial prowess equally.</p>
@@ -773,16 +766,16 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
                 <h2>The Centarans</h2>
             </summary>
             <div class="uni-acc-content">
+                <div class="uni-img-single">
+                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/centarans-400w.webp 400w, __LXBASE__/images/opt/centarans-784w.webp 784w" sizes="(max-width: 800px) 92vw, 480px"><img width="784" height="1168" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Centarans.jpg" alt="The Centarans"></picture>
+                </div>
+
                 <p>Towering sentient insects with sixteen legs, the Centarans cut an imposing figure—their chitinous bodies clicking and rustling as they move with alien grace. They are incredibly intelligent, capable of processing information and solving problems at speeds that leave other species struggling to keep up. Yet for all their brilliance, they are deeply flawed: impulsive, easily distracted, and notoriously obsessed with food.</p>
 
                 <h3>The Lost Empire</h3>
                 <p>Once, the Centarans ruled an empire that spanned half the galaxy. Under a unified monarch, they built wonders of engineering and science that still stand—though now crumbling and forgotten—across countless systems. Their fleets dominated space lanes, their bureaucrats administered worlds with terrifying efficiency, and their scientists pushed the boundaries of what was thought possible.</p>
 
                 <p>Then their monarch died, and everything fell apart.</p>
-
-                <div class="uni-img-single">
-                    <picture><source type="image/webp" srcset="__LXBASE__/images/opt/centarans-400w.webp 400w, __LXBASE__/images/opt/centarans-784w.webp 784w" sizes="(max-width: 800px) 92vw, 480px"><img width="784" height="1168" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/Centarans.jpg" alt="The Centarans"></picture>
-                </div>
 
                 <h3>The Fracturing</h3>
                 <p>Without central authority, Centaran society splintered almost immediately. Family bonds—never particularly strong outside of early life—dissolved into self-interest. The empire shattered into countless independent operators, each Centaran pursuing their own goals with no loyalty to anyone but themselves. What was once a galactic superpower became a diaspora of brilliant, isolated individuals scattered across the stars.</p>
