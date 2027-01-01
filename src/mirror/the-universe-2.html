@@ -498,6 +498,23 @@ details.uni-accordion[open] summary.uni-acc-header h2 { color: #fff; }
     .entry-content .uni-cta p { font-size: 1.05rem; }
     .uni-cta-btn { display: block; }
 }
+@media (min-width: 900px) {
+    .uni-acc-content:has(> .uni-img-single),
+    .uni-acc-content:has(> .uni-img-grid) { display: flow-root; }
+    .uni-acc-content > .uni-img-single,
+    .uni-acc-content > .uni-img-grid {
+        float: right;
+        clear: right;
+        width: min(42%, 420px);
+        max-width: 420px;
+        margin: 0 0 22px 22px;
+    }
+    .uni-acc-content > .uni-img-grid { display: flex; flex-direction: column; gap: 22px; }
+    .uni-acc-content:has(> .uni-img-single) > p,
+    .uni-acc-content:has(> .uni-img-single) > ul,
+    .uni-acc-content:has(> .uni-img-grid) > p,
+    .uni-acc-content:has(> .uni-img-grid) > ul { max-width: none; }
+}
 @media (prefers-reduced-motion: reduce) { .uni-track { transition: none; } }
 </style>
 
