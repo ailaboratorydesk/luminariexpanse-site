@@ -180,8 +180,6 @@ img#wpstats{display:none}
     <label for="lx-nav-toggle" class="lx-burger">Menu</label>
     <nav class="lx-nav">
       <a href="__LXBASE__/">Home</a>
-      <a href="__LXBASE__/books/the-red-omen/">The Red Omen</a>
-      <a href="__LXBASE__/books/the-void-between/">The Void Between</a>
       <a href="__LXBASE__/the-universe-2/">The Universe</a>
       <a href="__LXBASE__/sample-chapters/">Sample Chapters</a>
       <a href="__LXBASE__/author/">Author</a>
@@ -391,6 +389,9 @@ body.home .lx-home {
 .lx-track { display: flex; transition: transform .5s ease; will-change: transform; }
 .lx-slide { flex: 0 0 100%; min-width: 0; display: flex; gap: 2.5rem; align-items: center; justify-content: center; padding: 1rem 0.5rem; box-sizing: border-box; }
 .lx-slide img { width: 280px; flex: 0 0 280px; height: auto; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+.lx-cover-link { display: contents; }
+.lx-cover-link img { cursor: pointer; }
+.lx-cover-link:focus-visible img { outline: 3px solid #fff; outline-offset: 2px; }
 .lx-slide-text { max-width: 480px; }
 .lx-slide h2 { color: #fff; font-family: Arial, sans-serif; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.05; margin: .3rem 0 .8rem; }
 .lx-slide p { color: #fff; font-size: 1.2rem; line-height: 1.5; margin: 0 0 1rem; }
@@ -436,7 +437,7 @@ body.home .lx-home {
 <div class="lx-viewport" aria-live="polite">
 <div class="lx-track">
 <article class="lx-slide" data-slide="0" aria-roledescription="slide" aria-label="1 of 3: The Void Between">
-<picture><source type="image/webp" srcset="__LXBASE__/images/opt/the-void-between-cover-400w.webp 400w, __LXBASE__/images/opt/the-void-between-cover-720w.webp 720w" sizes="(max-width: 800px) 260px, 320px"><img width="720" height="1080" fetchpriority="high" decoding="async" src="__LXBASE__/images/the-void-between-cover.jpg" alt="The Void Between book cover"></picture>
+<a class="lx-cover-link" href="__LXBASE__/books/the-void-between/" aria-label="About The Void Between"><picture><source type="image/webp" srcset="__LXBASE__/images/opt/the-void-between-cover-400w.webp 400w, __LXBASE__/images/opt/the-void-between-cover-720w.webp 720w" sizes="(max-width: 800px) 260px, 320px"><img width="720" height="1080" fetchpriority="high" decoding="async" src="__LXBASE__/images/the-void-between-cover.jpg" alt="The Void Between book cover"></picture></a>
 <div class="lx-slide-text">
 <p class="lx-kicker">Book 2 of The Luminari Expanse</p>
 <h2>The Void Between</h2>
@@ -450,7 +451,7 @@ body.home .lx-home {
 </div>
 </article>
 <article class="lx-slide" data-slide="1" aria-roledescription="slide" aria-label="2 of 3: Silence in the Darkness">
-<picture><source type="image/webp" srcset="__LXBASE__/images/opt/cover-v2-400w.webp 400w, __LXBASE__/images/opt/cover-v2-800w.webp 800w, __LXBASE__/images/opt/cover-v2-1200w.webp 1200w" sizes="(max-width: 800px) 260px, 320px"><img width="1285" height="2000" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/10/Cover-v2.jpg" alt="Silence in the Darkness cover"></picture>
+<a class="lx-cover-link" href="https://dl.bookfunnel.com/ffiv5c4kaz" target="_blank" rel="noopener noreferrer" aria-label="Download Silence in the Darkness free on BookFunnel"><picture><source type="image/webp" srcset="__LXBASE__/images/opt/cover-v2-400w.webp 400w, __LXBASE__/images/opt/cover-v2-800w.webp 800w, __LXBASE__/images/opt/cover-v2-1200w.webp 1200w" sizes="(max-width: 800px) 260px, 320px"><img width="1285" height="2000" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/10/Cover-v2.jpg" alt="Silence in the Darkness cover"></picture></a>
 <div class="lx-slide-text">
 <p class="lx-kicker">Free prequel novelette</p>
 <h2>Silence in the Darkness</h2>
@@ -461,7 +462,7 @@ body.home .lx-home {
 </div>
 </article>
 <article class="lx-slide" data-slide="2" aria-roledescription="slide" aria-label="3 of 3: The Red Omen">
-<picture><source type="image/webp" srcset="__LXBASE__/images/opt/fixed-cover-400w.webp 400w, __LXBASE__/images/opt/fixed-cover-800w.webp 800w, __LXBASE__/images/opt/fixed-cover-1200w.webp 1200w" sizes="(max-width: 800px) 260px, 320px"><img width="3072" height="4608" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/fixed-cover.jpg" alt="The Red Omen book cover"></picture>
+<a class="lx-cover-link" href="https://www.amazon.com/Red-Omen-Luminari-Expanse-Novel-ebook/dp/B0GGJ2X4VY" target="_blank" rel="noopener noreferrer" aria-label="The Red Omen on Amazon"><picture><source type="image/webp" srcset="__LXBASE__/images/opt/fixed-cover-400w.webp 400w, __LXBASE__/images/opt/fixed-cover-800w.webp 800w, __LXBASE__/images/opt/fixed-cover-1200w.webp 1200w" sizes="(max-width: 800px) 260px, 320px"><img width="3072" height="4608" loading="lazy" decoding="async" src="__LXBASE__/wp-content/uploads/2026/01/fixed-cover.jpg" alt="The Red Omen book cover"></picture></a>
 <div class="lx-slide-text">
 <p class="lx-kicker">Book 1 of The Luminari Expanse</p>
 <h2>The Red Omen</h2>
