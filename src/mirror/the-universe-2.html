@@ -288,6 +288,54 @@ body, .entry-content, .entry-content p, .entry-content li { background: #12151c;
     color: #555;
 }
 
+/* Start here */
+.uni-start {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 10px;
+    border-left: 6px solid #8B0000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+
+.uni-start h2 {
+    font-family: Arial, sans-serif;
+    font-size: 1.8rem;
+    color: #8B0000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 10px 0;
+}
+
+.uni-start p {
+    font-size: 1.1rem;
+    background: transparent;
+    color: #555;
+    margin: 0 0 10px 0;
+}
+
+.uni-start-list {
+    margin: 0 0 12px 28px;
+    padding: 0;
+}
+
+.uni-start-list li {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    background: transparent;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.uni-start a {
+    color: #8B0000;
+    text-decoration: underline;
+}
+
+.uni-start a:hover {
+    color: #660000;
+}
+
 /* Image Gallery */
 .uni-gallery {
     background: white;
@@ -518,6 +566,8 @@ details.uni-accordion[open] summary.uni-acc-header::after {
     .uni-header h1 { font-size: 2.5rem; }
     .uni-header p { font-size: 1.1rem; }
     .uni-intro { padding: 30px 20px; }
+    .uni-start { padding: 25px 20px; }
+    .uni-start h2 { font-size: 1.5rem; }
     .uni-intro p { font-size: 1.1rem; }
     .uni-img-card { flex: 0 0 220px; height: 220px; }
     .uni-img-title { font-size: 1.1rem; }
@@ -547,6 +597,18 @@ details.uni-accordion[open] summary.uni-acc-header::after {
         <div class="uni-intro">
             <p>The Luminari Expanse is home to ancient civilizations, emerging powers, and countless mysteries. From the fungal jungles of forgotten worlds to the cold corridors of prison ships, explore the vessels, species, and phenomena that shape this corner of the galaxy.</p>
         </div>
+
+        <!-- Start here: reading order -->
+        <section class="uni-start" aria-labelledby="uni-start-title">
+            <h2 id="uni-start-title">Start here</h2>
+            <p>New to The Luminari Expanse? Read the books in this order:</p>
+            <ol class="uni-start-list">
+                <li><a href="__LXBASE__/books/the-red-omen/"><em>The Red Omen</em></a> (Book 1)</li>
+                <li><a href="__LXBASE__/free/"><em>Silence in the Darkness</em></a> (free prequel, set before Book 1, best read after it)</li>
+                <li><a href="__LXBASE__/books/the-void-between/"><em>The Void Between</em></a> (Book 2, January 26, 2027)</li>
+            </ol>
+            <p class="uni-start-sample">Want a taste first? <a href="__LXBASE__/sample-chapters/">Read the sample chapters</a> of <em>The Red Omen</em>.</p>
+        </section>
 
         <!-- Image Gallery -->
         <div class="uni-gallery">
