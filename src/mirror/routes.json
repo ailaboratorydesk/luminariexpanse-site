@@ -27,6 +27,14 @@
   {
    "path": "/terms/",
    "file": "terms.html"
+  },
+  {
+   "path": "/books/the-red-omen/",
+   "file": "books-the-red-omen.html"
+  },
+  {
+   "path": "/books/the-void-between/",
+   "file": "books-the-void-between.html"
   }
  ],
  "redirects": [
